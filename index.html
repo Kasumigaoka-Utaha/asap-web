@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="ASAP: Adaptive Selection After Proposal for robust, fast-adapting neural combinatorial optimization under distribution shift.">
+  <meta property="og:title" content="ASAP: Exploiting the Satisficing Generalization Edge in Neural Combinatorial Optimization">
+  <meta property="og:description" content="A proposal-selection framework for neural combinatorial optimization that improves generalization and online adaptation on 3D-BPP, TSP, and CVRP.">
+  <meta property="og:url" content="https://arxiv.org/abs/2501.17377">
+  <meta property="og:image" content="static/images/asap_teaser.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <meta name="twitter:title" content="ASAP: Exploiting the Satisficing Generalization Edge">
+  <meta name="twitter:description" content="Adaptive Selection After Proposal for robust neural combinatorial optimization.">
+  <meta name="twitter:image" content="static/images/asap_teaser.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="keywords" content="neural combinatorial optimization, deep reinforcement learning, generalization, online adaptation, 3D bin packing, traveling salesman problem, capacitated vehicle routing problem">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>ASAP: Exploiting the Satisficing Generalization Edge in Neural Combinatorial Optimization</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script src="static/js/bulma-carousel.min.js"></script>
+  <script src="static/js/bulma-slider.min.js"></script>
+  <script src="static/js/index.js"></script>
+</head>
+<body>
+
+<section class="hero publication-header asap-hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">ASAP: Exploiting the Satisficing Generalization Edge in Neural Combinatorial Optimization</h1>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Han Fang<sup>1</sup>,</span>
+            <span class="author-block">Paul Weng<sup>2</sup>,</span>
+            <span class="author-block">Yutong Ban<sup>1</sup></span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup> Global College, Shanghai Jiao Tong University</span><br>
+            <span class="author-block"><sup>2</sup> Duke Kunshan University</span>
+          </div>
+
+          <div class="publication-tags">
+            <span class="tag is-light is-medium">Machine Learning</span>
+            <span class="tag is-light is-medium">ICML</span>
+            <span class="tag is-light is-medium">Neural Combinatorial Optimization</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="static/pdfs/2501.17377v3.pdf" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                  <span>Paper</span>
+                </a>
+              </span>
+
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2501.17377" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="ai ai-arxiv"></i></span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+
+              <span class="link-block">
+                <a href="https://arxiv.org/html/2501.17377v3" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-book-open"></i></span>
+                  <span>HTML</span>
+                </a>
+              </span>
+
+              <span class="link-block">
+                <a href="javascript:void(0)" class="external-link button is-normal is-rounded is-light coming-soon-button" aria-disabled="true">
+                  <span class="icon"><i class="fab fa-github"></i></span>
+                  <span>Code</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <img class="paper-figure" src="static/images/asap_teaser.png" alt="ASAP teaser showing rapid adaptation to new combinatorial optimization distributions">
+      <h2 class="subtitle has-text-centered">
+        ASAP adapts neural combinatorial optimization policies to shifted distributions by proposing a robust candidate set before selecting the final action.
+      </h2>
+    </div>
+  </div>
+</section>
+
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Deep Reinforcement Learning (DRL) has emerged as a promising approach for solving Combinatorial Optimization (CO) problems, such as the 3D Bin Packing Problem (3D-BPP), Traveling Salesman Problem (TSP), or Vehicle Routing Problem (VRP), but these neural solvers often exhibit brittleness when facing distribution shifts. To address this issue, we uncover the Satisficing Generalization Edge, which we validate both theoretically and experimentally: identifying a set of promising actions is inherently more generalizable than selecting the single optimal action. To exploit this property, we propose Adaptive Selection After Proposal (ASAP), a generic framework that decomposes the decision-making process into two distinct phases: a proposal policy that acts as a robust filter, and a selection policy as an adaptable decision maker. This architecture enables a highly effective online adaptation strategy where the selection policy can be rapidly fine-tuned on a new distribution. Concretely, we introduce a two-phase training framework enhanced by Model-Agnostic Meta-Learning (MAML) to prime the model for fast adaptation. Extensive experiments on 3D-BPP, TSP, and CVRP demonstrate that ASAP improves the generalization capability of state-of-the-art baselines and achieves superior online adaptation on out-of-distribution instances.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-10">
+        <h2 class="title is-3 has-text-centered">Core Idea</h2>
+        <div class="content">
+          <div class="columns is-variable is-4 asap-feature-grid">
+            <div class="column">
+              <div class="asap-feature">
+                <h3 class="title is-5">Satisficing Generalization Edge</h3>
+                <p>Finding a set of promising actions transfers better across distributions than committing to one exact optimal action.</p>
+              </div>
+            </div>
+            <div class="column">
+              <div class="asap-feature">
+                <h3 class="title is-5">Proposal + Selection</h3>
+                <p>A proposal policy filters robust candidate actions, then a selection policy makes the final decision inside that smaller action space.</p>
+              </div>
+            </div>
+            <div class="column">
+              <div class="asap-feature">
+                <h3 class="title is-5">Fast Online Adaptation</h3>
+                <p>On a new distribution, ASAP freezes the proposal policy and fine-tunes the lightweight selection policy for rapid adaptation.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero is-small method-section">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3">Method Overview</h2>
+      <img class="paper-figure" src="static/images/asap_overview.png" alt="ASAP architecture overview">
+      <h2 class="subtitle has-text-centered">
+        ASAP uses a two-stage inference flow, two-phase training, and quick adaptation where only the selection policy is fine-tuned for a shifted test distribution.
+      </h2>
+    </div>
+  </div>
+</section>
+
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Why Proposal Helps</h2>
+    <img class="paper-figure" src="static/images/asap_preliminary.png" alt="Preliminary experiments motivating the proposal policy">
+    <div class="content has-text-centered">
+      <p>
+        Preliminary experiments show that proposal sets preserve high-quality actions under distribution shift, while top-1 action selection is more brittle.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section results-section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Experimental Highlights</h2>
+    <div class="columns is-variable is-5">
+      <div class="column">
+        <div class="result-panel">
+          <p class="result-number">3</p>
+          <p class="result-label">CO domains</p>
+          <p>Validated on 3D-BPP, TSP, and CVRP.</p>
+        </div>
+      </div>
+      <div class="column">
+        <div class="result-panel">
+          <p class="result-number">7.87%</p>
+          <p class="result-label">TSP-1000 gain</p>
+          <p>POMO+ASAP improves the Clustered TSP-1000 optimality gap from 47.88% to 40.01% after adaptation.</p>
+        </div>
+      </div>
+      <div class="column">
+        <div class="result-panel">
+          <p class="result-number">1.65%</p>
+          <p class="result-label">CVRP-50 gain</p>
+          <p>INViT-1V+ASAP with MAML improves Clustered CVRP-50 from 5.43% to 3.78% after adaptation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Evaluation Distributions</h2>
+    <img class="paper-figure" src="static/images/asap_datasets.png" alt="Instance distributions for ID and OOD datasets">
+    <div class="content has-text-centered">
+      <p>
+        ASAP is evaluated across in-distribution and out-of-distribution settings with varied spatial structures and instance scales.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@article{fang2026asap,
+  title={ASAP: Exploiting the Satisficing Generalization Edge in Neural Combinatorial Optimization},
+  author={Han Fang and Paul Weng and Yutong Ban},
+  journal={arXiv preprint arXiv:2501.17377},
+  year={2026},
+  url={https://arxiv.org/abs/2501.17377}
+}</code></pre>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+            You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br>
+            This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
