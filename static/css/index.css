@@ -135,11 +135,6 @@ body {
   font-size: smaller;
 }
 
-.coming-soon-button {
-  pointer-events: none;
-  cursor: default;
-}
-
 .asap-hero {
   background: linear-gradient(180deg, #f6f9fb 0%, #ffffff 100%);
 }
